@@ -1,6 +1,6 @@
 # Insurance-Claim-Approval-Prediction
 
-[Open the live Policy Atlas dashboard](https://policy-atlas-int234.focusedegret8.chatgpt.site) · INT234 Project 28
+[Open the live Policy Atlas dashboard](https://its-abhi-tech.github.io/Insurance-Claim-Approval-Prediction/) · INT234 Project 28
 
 ## Project brief
 
@@ -75,6 +75,6 @@ Use a Python 3.12 web service. Install requirements with pip install -r requirem
 
 ## Presentation build
 
-Public dashboard https://policy-atlas-int234.focusedegret8.chatgpt.site
+GitHub Pages publishes the static dashboard from the root of the `gh-pages` branch. The Python source remains on `main`.
 
 The local Flask app uses the Python endpoints. The hosted version runs equivalent exported tree traversal in browser JavaScript. With both original CSVs present, python export_site.py generates ../atlas/dist. Hosted scores matched Python for 200 rows per study. The academic report and slides retain screenshots of the earlier UI.
