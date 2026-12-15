@@ -32,7 +32,7 @@ if(form){
  const res=await fetch(D.target==='approval'?'/api/approval':'/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)})
  r=await res.json();if(!res.ok){out.textContent=r.error;return}
  }else{
- const spec=await (window.forestPromise??=fetch('/'+D.target+'.json').then(res=>res.json()))
+ const spec=await (window.forestPromise??=fetch((D.target==='approval'?'./':'../')+D.target+'.json').then(res=>res.json()))
  const score=estimate(spec,row),cut=D.rows[D.best].cut
  r={target:D.target,score,cut,flag:Number(score>=cut),differences:{}}
  for(const [k,v] of Object.entries(D.reference))r.differences[k]=score-estimate(spec,{...row,[k]:v})
