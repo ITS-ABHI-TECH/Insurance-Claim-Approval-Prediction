@@ -1,0 +1,12 @@
+.venv/
+.env*
+__pycache__/
+*.pyc
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+models/*.joblib
+*.zip
+*.log
+.vscode/
