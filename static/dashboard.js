@@ -3,7 +3,7 @@
  const root=document.documentElement;
  let saved;try{saved=localStorage.getItem('atlas-theme')}catch{}
  const nav=document.querySelector('header nav');if(!nav)return;
- const button=document.createElement('button');button.type='button';button.id='theme-toggle';nav.append(button);
+ const button=document.getElementById('theme-toggle')||document.createElement('button');button.type='button';button.id='theme-toggle';if(!button.parentNode)nav.append(button);
  function apply(dark){
  root.dataset.theme=dark?'dark':'light';
  button.textContent=dark?'☀ Light mode':'☾ Dark mode';
