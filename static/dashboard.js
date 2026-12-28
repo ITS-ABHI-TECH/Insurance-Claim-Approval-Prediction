@@ -44,3 +44,21 @@ if(form){
  }catch{out.textContent='Unable to score. Check the local server.'}
  }
 }
+
+/* Theme control shared by every page */
+(function(){
+ const root=document.documentElement;
+ let saved;try{saved=localStorage.getItem('atlas-theme')}catch{}
+ const nav=document.querySelector('header nav');if(!nav)return;
+ const button=document.createElement('button');button.type='button';button.id='theme-toggle';nav.append(button);
+ function apply(dark){
+ root.dataset.theme=dark?'dark':'light';
+ button.textContent=dark?'☀ Light mode':'☾ Dark mode';
+ button.setAttribute('aria-pressed',String(dark));
+ const ink=dark?'#e2f3e9':'#28485a',grid=dark?'#365247':'#e0e8e3';
+ document.querySelectorAll('.js-plotly-plot').forEach(p=>Plotly.relayout(p,{'paper_bgcolor':'transparent','plot_bgcolor':'transparent','font.color':ink,'xaxis.gridcolor':grid,'yaxis.gridcolor':grid,'xaxis.zerolinecolor':grid,'yaxis.zerolinecolor':grid}));
+ }
+ apply(saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme: dark)').matches));
+ button.onclick=()=>{const dark=root.dataset.theme!=='dark';try{localStorage.setItem('atlas-theme',dark?'dark':'light')}catch{}apply(dark)};
+ if(document.getElementById('choose'))document.getElementById('choose').addEventListener('change',()=>apply(root.dataset.theme==='dark'));
+})();
